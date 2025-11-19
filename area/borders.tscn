@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxiclsa6ns034"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1p2v"]
+size = Vector2(1282, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57rxi"]
+size = Vector2(17, 741)
+
+[node name="borders" type="Node2D"]
+
+[node name="top" type="StaticBody2D" parent="."]
+
+[node name="horizontal border" type="CollisionShape2D" parent="top"]
+position = Vector2(636, 0)
+shape = SubResource("RectangleShape2D_h1p2v")
+
+[node name="buttom" type="StaticBody2D" parent="."]
+
+[node name="horizontal border" type="CollisionShape2D" parent="buttom"]
+position = Vector2(641, 721)
+shape = SubResource("RectangleShape2D_h1p2v")
+
+[node name="left" type="StaticBody2D" parent="."]
+
+[node name="vertical border" type="CollisionShape2D" parent="left"]
+position = Vector2(-1.5, 360.5)
+shape = SubResource("RectangleShape2D_57rxi")
+
+[node name="right" type="StaticBody2D" parent="."]
+
+[node name="vertical border" type="CollisionShape2D" parent="right"]
+position = Vector2(1283, 361)
+shape = SubResource("RectangleShape2D_57rxi")

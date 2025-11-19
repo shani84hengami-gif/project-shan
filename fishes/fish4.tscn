@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://by72gut6j2lp6"]
+
+[ext_resource type="Script" path="res://fishes/fish.gd" id="1_h1ny3"]
+[ext_resource type="Texture2D" uid="uid://dafj861veb3qy" path="res://characters/fishes/fish4.png" id="2_jd6fk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4qg4d"]
+radius = 351.241
+
+[node name="fish" type="Area2D"]
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_h1ny3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_jd6fk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4qg4d")
+
+[node name="boost_timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true

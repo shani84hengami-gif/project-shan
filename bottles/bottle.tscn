@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3b0e3akmo138"]
+
+[ext_resource type="Texture2D" uid="uid://75ohxuc7jps2" path="res://characters/bottles/bottle2.png" id="1_7hoh5"]
+[ext_resource type="Script" path="res://bottles/bottle.gd" id="1_k6hju"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ailpc"]
+radius = 21.0
+height = 138.0
+
+[node name="bottle" type="Area2D"]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_k6hju")
+
+[node name="bottle pic" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_7hoh5")
+
+[node name="bottle area" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CapsuleShape2D_ailpc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

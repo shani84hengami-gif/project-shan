@@ -1,0 +1,163 @@
+[gd_scene load_steps=9 format=3 uid="uid://bd6mprk0q75h1"]
+
+[ext_resource type="Script" uid="uid://djcq21w4d3j7" path="res://UI/control.gd" id="1_jhwys"]
+[ext_resource type="Texture2D" uid="uid://dnq30vpouxlbo" path="res://health/Asset 1.png" id="1_o21a5"]
+[ext_resource type="Texture2D" uid="uid://dsld08s7u0xv3" path="res://health/Asset 2.png" id="2_4vx1d"]
+[ext_resource type="Texture2D" uid="uid://c75l2x0ejl2ov" path="res://characters/bottles/bottle3.png" id="4_7ydth"]
+[ext_resource type="Texture2D" uid="uid://kgcgawams4ha" path="res://start-end game/game over.png" id="5_udqs1"]
+[ext_resource type="Texture2D" uid="uid://beobcxu7jcw6j" path="res://start-end game/you win.png" id="6_ervuf"]
+
+[sub_resource type="Theme" id="Theme_1m42q"]
+default_font_size = 30
+
+[sub_resource type="Theme" id="Theme_lauyx"]
+default_font_size = 40
+
+[node name="Control" type="CanvasLayer"]
+script = ExtResource("1_jhwys")
+live_timer_label_path = NodePath("endgame/ColorRect/time")
+
+[node name="health bar" type="TextureProgressBar" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.95
+anchor_right = 0.5
+anchor_bottom = 0.95
+offset_left = -99.0
+offset_top = -98.0
+offset_right = 298.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+max_value = 3.0
+value = 2.0
+texture_under = ExtResource("1_o21a5")
+texture_progress = ExtResource("2_4vx1d")
+tint_under = Color(0.337255, 0.337255, 0.337255, 0.705882)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = -1
+anchor_left = 0.796
+anchor_top = 0.889
+anchor_right = 0.893
+anchor_bottom = 0.925
+offset_left = 0.119934
+offset_top = -0.0800171
+offset_right = -0.0400391
+offset_bottom = 16.9999
+color = Color(0.318657, 0.0288136, 0.200522, 0.898039)
+
+[node name="trash count" type="HFlowContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_1m42q")
+alignment = 1
+last_wrap_alignment = 2
+
+[node name="found" type="Label" parent="ColorRect/trash count"]
+modulate = Color(0.27451, 0.823529, 0.635294, 1)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "10"
+
+[node name="Label2" type="Label" parent="ColorRect/trash count"]
+modulate = Color(0.27451, 0.823529, 0.635294, 1)
+layout_mode = 2
+text = " / "
+
+[node name="all" type="Label" parent="ColorRect/trash count"]
+modulate = Color(0.27451, 0.823529, 0.635294, 1)
+layout_mode = 2
+text = "10"
+
+[node name="trash icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(100, 0)
+anchors_preset = -1
+anchor_left = 0.876
+anchor_top = 0.785
+anchor_right = 0.986
+anchor_bottom = 0.981
+offset_left = -0.280029
+offset_top = -0.200012
+offset_right = -0.0800781
+offset_bottom = -0.320068
+size_flags_horizontal = 3
+texture = ExtResource("4_7ydth")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="endgame" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="game over" type="TextureRect" parent="endgame"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -433.0
+offset_top = -243.0
+offset_right = 292.0
+offset_bottom = 149.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_udqs1")
+
+[node name="you win" type="TextureRect" parent="endgame"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -624.0
+offset_top = -305.0
+offset_right = 624.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_ervuf")
+
+[node name="ColorRect" type="ColorRect" parent="endgame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.683
+anchor_right = 1.0
+anchor_bottom = 0.385
+offset_left = -608.24
+offset_top = 612.0
+offset_right = -845.0
+offset_bottom = 398.8
+color = Color(0.345098, 0.494118, 0.568627, 0.639216)
+
+[node name="time" type="Label" parent="endgame/ColorRect"]
+modulate = Color(0.92549, 0.552941, 0.145098, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.5
+offset_top = -32.0
+offset_right = 83.5
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lauyx")
+text = "00:00:00"
+horizontal_alignment = 1

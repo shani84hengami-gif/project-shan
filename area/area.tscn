@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3mrrsp3m643t"]
+
+[ext_resource type="Texture2D" uid="uid://8wd2esmu64ek" path="res://backgrounds/Concept_Art_underwater_2d_game_background_without_fish_oil_pol_2.jpg" id="1_niome"]
+[ext_resource type="PackedScene" uid="uid://dxiclsa6ns034" path="res://area/borders.tscn" id="2_04cgn"]
+[ext_resource type="Script" uid="uid://cpapuhwjbtf1f" path="res://bottles/trash.gd" id="4_150wr"]
+[ext_resource type="PackedScene" uid="uid://bhlq4y26w8sm6" path="res://diver/diver.tscn" id="6_m3slx"]
+[ext_resource type="Script" uid="uid://wnddfqkfx2o1" path="res://enemies/sharks.gd" id="6_t8d4a"]
+[ext_resource type="PackedScene" uid="uid://bd6mprk0q75h1" path="res://UI/control.tscn" id="8_cmvpa"]
+[ext_resource type="Script" uid="uid://vxb0ri3xdbgb" path="res://area/fishes.gd" id="8_tv7xw"]
+
+[node name="area" type="Node2D"]
+
+[node name="borders" parent="." instance=ExtResource("2_04cgn")]
+visible = false
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(641.501, 361.001)
+scale = Vector2(0.936403, 1.0014)
+texture = ExtResource("1_niome")
+region_enabled = true
+region_rect = Rect2(0, 17.5001, 1368, 715.501)
+metadata/_edit_lock_ = true
+
+[node name="fishes" type="Node2D" parent="."]
+script = ExtResource("8_tv7xw")
+
+[node name="trash" type="Node2D" parent="."]
+script = ExtResource("4_150wr")
+
+[node name="sharks" type="Node2D" parent="."]
+script = ExtResource("6_t8d4a")
+
+[node name="diver" parent="." instance=ExtResource("6_m3slx")]
+position = Vector2(640, 360)
+
+[node name="Control" parent="." instance=ExtResource("8_cmvpa")]
+
+[connection signal="fish_saved" from="Control" to="fishes" method="_on_control_fish_saved"]

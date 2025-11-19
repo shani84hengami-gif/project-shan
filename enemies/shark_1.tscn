@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct3hn47d8tb3m"]
+
+[ext_resource type="Texture2D" uid="uid://c4blsr40wpri7" path="res://characters/sharks/shark1.png" id="1_r1pjn"]
+[ext_resource type="Script" path="res://enemies/shark.gd" id="1_x3s8i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rc6da"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1pcw2"]
+radius = 173.159
+
+[node name="shark1" type="CharacterBody2D"]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_x3s8i")
+speed = 100.0
+
+[node name="shark" type="Sprite2D" parent="."]
+position = Vector2(-412, 0)
+texture = ExtResource("1_r1pjn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_rc6da")
+
+[node name="danger area" type="Area2D" parent="."]
+
+[node name="area" type="CollisionShape2D" parent="danger area"]
+shape = SubResource("CircleShape2D_1pcw2")
